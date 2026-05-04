@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronoun | Learning Grammar</title>
+    
+    <!-- Modern Font Integration -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Modern Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            /* Modern Emerald Gradient */
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 750px;
+            animation: fadeInScale 0.7s ease-out;
+        }
+
+        /* Typography */
+        h2 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: #ffd700;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #f8fafc;
+            font-size: 1.15rem;
+        }
+
+        /* Callout Boxes */
+        .box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 20px;
+            border-radius: 18px;
+            margin: 20px 0;
+            border-left: 6px solid #ffd700;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Category Grid for Types */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .type-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .type-card strong {
+            display: block;
+            color: #00ffff;
+            margin-bottom: 5px;
+        }
+
+        /* List Styling */
+        ul.rules-list {
+            list-style: none;
+        }
+
+        ul.rules-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        ul.rules-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Example List */
+        .example-list li {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        /* Back Button */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            text-decoration: none;
+            color: white;
+            background: #ff9800;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #f57c00;
+            transform: translateX(-5px);
+            box-shadow: 0 10px 25px rgba(255, 152, 0, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            h2 { font-size: 2.2rem; }
+            .types-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Pronoun</h2>
+
+    <h3>Definition</h3>
+    <p>A pronoun is a word that <strong>replaces a noun</strong> in a sentence.</p>
+
+    <div class="box">
+        ✨ <strong>Pro-Tip:</strong> We use pronouns to keep our writing smooth and avoid the awkwardness of repeating the same name over and over.
+    </div>
+
+    <h3>Common Types</h3>
+    <div class="types-grid">
+        <div class="type-card">
+            <strong>Personal</strong>
+            he, she, they
+        </div>
+        <div class="type-card">
+            <strong>Possessive</strong>
+            his, her, their
+        </div>
+        <div class="type-card">
+            <strong>Reflexive</strong>
+            himself, myself
+        </div>
+        <div class="type-card">
+            <strong>Demonstrative</strong>
+            this, that
+        </div>
+        <div class="type-card">
+            <strong>Interrogative</strong>
+            who, what
+        </div>
+    </div>
+
+    <h3>Core Rules</h3>
+    <ul class="rules-list">
+        <li><strong>Agreement:</strong> Must match the noun's number (singular/plural) and gender.</li>
+        <li><strong>Clarity:</strong> Always ensure it is clear which noun the pronoun is replacing.</li>
+        <li><strong>Case:</strong> Use the right form (e.g., <em>"He"</em> for subjects, <em>"Him"</em> for objects).</li>
+    </ul>
+
+    <div class="box">
+        <strong>Transformation:</strong><br>
+        Ram is a student. <s>Ram</s> is smart. <br>
+        <strong>→</strong> Ram is a student. <strong>He</strong> is smart.
+    </div>
+
+    <h3>Usage Examples</h3>
+    <ul class="example-list">
+        <li>Rita has a book. <strong>It</strong> is brand new.</li>
+        <li><strong>They</strong> are playing in the garden.</li>
+        <li>Is <strong>this</strong> your pen?</li>
+        <li>She loves <strong>her</strong> family dearly.</li>
+        <li><strong>Who</strong> is knocking at the door?</li>
+    </ul>
+
+    
+<h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Pronoun" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+</div>
+
+</body>
+</html>

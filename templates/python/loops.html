@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loops | Dark Mode</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0d1117; /* GitHub Dark Style */
+            color: #c9d1d9;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: #161b22;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+            max-width: 750px;
+            margin: auto;
+            border: 1px solid #30363d;
+        }
+
+        h2 {
+            text-align: center;
+            color: #58a6ff; /* Logic Blue */
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #f0883e; /* Loop Orange */
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        p {
+            line-height: 1.7;
+        }
+
+        .loop-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .code-snippet {
+            background: #000;
+            color: #79c0ff;
+            padding: 12px;
+            border-radius: 6px;
+            display: block;
+            font-family: 'Consolas', 'Monaco', monospace;
+            margin: 10px 0;
+            border-left: 4px solid #58a6ff;
+        }
+
+        .keyword { color: #ff7b72; }
+        .func { color: #d2a8ff; }
+        .comment { color: #8b949e; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #c9d1d9;
+            background: #238636; /* Success Green */
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: #2ea043;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Control Flow: Loops</h2>
+
+    <h3>Definition</h3>
+    <p>Loops are used to execute a block of code repeatedly as long as a specified condition is met or for a specific number of iterations.</p>
+
+    <div class="loop-card">
+        <h3>1. For Loop</h3>
+        <p>Used for iterating over a sequence (list, tuple, string) or a range.</p>
+        <div class="code-snippet">
+            <span class="keyword">for</span> i <span class="keyword">in</span> <span class="func">range</span>(5):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="func">print</span>(i) <span class="comment"># Prints 0 to 4</span>
+        </div>
+    </div>
+
+    <div class="loop-card">
+        <h3>2. While Loop</h3>
+        <p>Repeats as long as a condition remains <strong>True</strong>.</p>
+        <div class="code-snippet">
+            count = 0<br>
+            <span class="keyword">while</span> count < 3:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="func">print</span>("Repeating...")<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;count += 1
+        </div>
+    </div>
+
+    <h3>Loop Control Statements</h3>
+    <ul>
+        <li><strong>Break:</strong> Stops the loop immediately.</li>
+        <li><strong>Continue:</strong> Skips the current iteration and moves to the next.</li>
+        <li><strong>Pass:</strong> A null statement used as a placeholder.</li>
+    </ul>
+    <h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Control_flow#Loops" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+
+    
+
+</div>
+
+</body>
+</html>

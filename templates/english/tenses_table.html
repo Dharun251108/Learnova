@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Tenses Master Table</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.1);
+            --border: rgba(255, 255, 255, 0.2);
+            --present: #4ade80;
+            --past: #a78bfa;
+            --future: #60a5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #60a5fa, #f472b6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Responsive Table Wrap */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(15, 23, 42, 0.5);
+            min-width: 900px;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Row Color Coding */
+        .row-present { border-left: 5px solid var(--present); }
+        .row-past { border-left: 5px solid var(--past); }
+        .row-future { border-left: 5px solid var(--future); }
+
+        .tense-name {
+            font-weight: 600;
+        }
+        .row-present .tense-name { color: var(--present); }
+        .row-past .tense-name { color: var(--past); }
+        .row-future .tense-name { color: var(--future); }
+
+        .structure-box {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 8px;
+            border-radius: 5px;
+            color: #cbd5e1;
+        }
+
+        .note-section {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .note-card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .note-card h3 {
+            color: #f59e0b;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            background: #f97316;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-back:hover {
+            transform: scale(1.05);
+            background: #ea580c;
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+    <h2>12 Tenses Master Table</h2>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tense</th>
+                    <th>Usage</th>
+                    <th>Structure</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- PRESENT -->
+                <tr class="row-present">
+                    <td class="tense-name">Present Simple</td>
+                    <td>Habits & Facts</td>
+                    <td><span class="structure-box">S + V1 (s/es)</span></td>
+                    <td>She <b>writes</b> a letter.</td>
+                </tr>
+                <tr class="row-present">
+                    <td class="tense-name">Present Cont.</td>
+                    <td>Happening Now</td>
+                    <td><span class="structure-box">S + am/is/are + V-ing</span></td>
+                    <td>She <b>is writing</b> a letter.</td>
+                </tr>
+                <tr class="row-present">
+                    <td class="tense-name">Present Perfect</td>
+                    <td>Just Finished</td>
+                    <td><span class="structure-box">S + has/have + V3</span></td>
+                    <td>She <b>has written</b> a letter.</td>
+                </tr>
+                <tr class="row-present">
+                    <td class="tense-name">Pres. Perf. Cont.</td>
+                    <td>Duration from Past</td>
+                    <td><span class="structure-box">S + has/have + been + V-ing</span></td>
+                    <td>She <b>has been writing</b> for an hour.</td>
+                </tr>
+
+                <!-- PAST -->
+                <tr class="row-past">
+                    <td class="tense-name">Past Simple</td>
+                    <td>Finished in Past</td>
+                    <td><span class="structure-box">S + V2</span></td>
+                    <td>She <b>wrote</b> a letter yesterday.</td>
+                </tr>
+                <tr class="row-past">
+                    <td class="tense-name">Past Cont.</td>
+                    <td>Interrupted Action</td>
+                    <td><span class="structure-box">S + was/were + V-ing</span></td>
+                    <td>She <b>was writing</b> when I called.</td>
+                </tr>
+                <tr class="row-past">
+                    <td class="tense-name">Past Perfect</td>
+                    <td>Action before Action</td>
+                    <td><span class="structure-box">S + had + V3</span></td>
+                    <td>She <b>had written</b> before dinner.</td>
+                </tr>
+                <tr class="row-past">
+                    <td class="tense-name">Past Perf. Cont.</td>
+                    <td>Past Duration</td>
+                    <td><span class="structure-box">S + had + been + V-ing</span></td>
+                    <td>She <b>had been writing</b> since morning.</td>
+                </tr>
+
+                <!-- FUTURE -->
+                <tr class="row-future">
+                    <td class="tense-name">Future Simple</td>
+                    <td>Will happen later</td>
+                    <td><span class="structure-box">S + will + V1</span></td>
+                    <td>She <b>will write</b> a letter.</td>
+                </tr>
+                <tr class="row-future">
+                    <td class="tense-name">Future Cont.</td>
+                    <td>Future Progress</td>
+                    <td><span class="structure-box">S + will be + V-ing</span></td>
+                    <td>She <b>will be writing</b> at 5 PM.</td>
+                </tr>
+                <tr class="row-future">
+                    <td class="tense-name">Future Perfect</td>
+                    <td>Finished by then</td>
+                    <td><span class="structure-box">S + will have + V3</span></td>
+                    <td>She <b>will have written</b> by noon.</td>
+                </tr>
+                <tr class="row-future">
+                    <td class="tense-name">Fut. Perf. Cont.</td>
+                    <td>Future Duration</td>
+                    <td><span class="structure-box">S + will have been + V-ing</span></td>
+                    <td>She <b>will have been writing</b> for days.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note-section">
+        <div class="note-card">
+            <h3>💡 Logic Check</h3>
+            <p><b>Continuous</b> = Always contains <b>V-ing</b><br>
+               <b>Perfect</b> = Always contains <b>V3</b><br>
+               <b>Perfect Cont.</b> = Always contains <b>Been + V-ing</b></p>
+        </div>
+        <div class="note-card" style="border-left-color: #60a5fa;">
+            <h3>🕒 Quick Timeline</h3>
+            <p>Past: Was/Did<br>Present: Is/Do<br>Future: Will/Shall</p>
+        </div>
+    </div>
+    <h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Grammatical_tense" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+    
+</div>
+
+</body>
+</html>

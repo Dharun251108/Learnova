@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Python Tuples | Dark Mode</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #1a1a2e; /* Midnight Blue */
+            color: #e6e6e6;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            max-width: 750px;
+            margin: auto;
+            border: 1px solid #0f3460;
+        }
+
+        h2 {
+            text-align: center;
+            color: #e94560; /* Ruby Pink Accent */
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        h3 {
+            color: #4cc9f0; /* Electric Blue */
+            margin-top: 25px;
+            border-left: 5px solid #e94560;
+            padding-left: 15px;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #c0c0c0;
+        }
+
+        .tuple-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background: #0f3460;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 3px solid #4cc9f0;
+        }
+
+        .code-snippet {
+            background: #000;
+            color: #a2d2ff;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            margin: 15px 0;
+            border: 1px solid #1a1a2e;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            background: #e94560;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #ff4d6d;
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.4);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Tuples</h2>
+
+    <p>A <strong>Tuple</strong> is a collection of items that is ordered and <strong>immutable</strong> (unchangeable). They are written with round brackets.</p>
+
+    <div class="tuple-info">
+        <div class="card">
+            <strong>Immutable</strong><br>
+            Once created, you cannot add, remove, or change items.
+        </div>
+        <div class="card">
+            <strong>Ordered</strong><br>
+            Items have a defined order that will not change.
+        </div>
+        <div class="card">
+            <strong>Allow Duplicates</strong><br>
+            Tuples can store the same value multiple times.
+        </div>
+    </div>
+
+    <h3>Syntax & Creation</h3>
+    <div class="code-snippet">
+        # Basic tuple<br>
+        fruits = ("apple", "banana", "cherry")<br><br>
+        # Single item tuple (needs a comma!)<br>
+        single_item = ("apple",)
+    </div>
+
+    <h3>Why Use Tuples?</h3>
+    <ul>
+        <li><strong>Faster:</strong> Tuples are more memory-efficient than lists.</li>
+        <li><strong>Safety:</strong> Perfect for data that should never be modified (like coordinates or configuration settings).</li>
+        <li><strong>Dictionary Keys:</strong> Because they are immutable, they can be used as keys in dictionaries.</li>
+    </ul>
+
+    <h3>Unpacking a Tuple</h3>
+    <div class="code-snippet">
+        point = (10, 20)<br>
+        x, y = point<br>
+        print(x) # Output: 10
+    </div>
+    <h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Tuple" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+
+
+    
+
+</div>
+
+</body>
+</html>

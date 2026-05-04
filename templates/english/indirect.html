@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indirect Speech</title>
+    <!-- Modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --text-main: #ffffff;
+            --text-muted: #e2e8f0;
+            --accent-yellow: #fde047;
+            --accent-cyan: #67e8f9;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --btn-bg: #f97316;
+            --btn-hover: #ea580c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Deep purple/indigo gradient to match the original theme */
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--accent-yellow);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            color: var(--accent-cyan);
+            margin: 30px 0 15px 0;
+            font-size: 1.4rem;
+            font-weight: 500;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 5px;
+        }
+
+        .box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-cyan);
+            margin: 20px 0;
+        }
+
+        /* Rule Cards */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .rule-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-yellow);
+            font-weight: 500;
+        }
+
+        /* Examples List */
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        ul li::before {
+            content: "💬";
+            position: absolute;
+            left: 0;
+            font-size: 0.9rem;
+        }
+
+        strong {
+            color: var(--accent-cyan);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            background: var(--btn-bg);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-back:hover {
+            background: var(--btn-hover);
+            transform: translateX(-5px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            h2 { font-size: 1.8rem; }
+            .rules-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Indirect Speech</h2>
+
+    <h3>Definition</h3>
+    <p>Indirect speech (also known as Reported Speech) is used to report what someone said without using their exact words.</p>
+
+    <div class="box">
+        ✔ <strong>Key Feature:</strong> The speaker’s words are integrated into the sentence without quotation marks.
+    </div>
+
+    <h3>The 4 Main Rules</h3>
+    <div class="rules-grid">
+        <div class="rule-card"><strong>1. Punctuation:</strong> Remove all quotation marks and commas before the speech.</div>
+        <div class="rule-card"><strong>2. Conjunction:</strong> Usually add "that" after the reporting verb (said, told).</div>
+        <div class="rule-card"><strong>3. Tense:</strong> Move the tense one step back (e.g., Present → Past).</div>
+        <div class="rule-card"><strong>4. Pronouns:</strong> Change pronouns (I, you, we) to match the reporter's perspective.</div>
+    </div>
+
+    <h3>Tense Transformation</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Direct Speech</th>
+                <th>Indirect Speech</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Simple Present (am/is)</td>
+                <td>Simple Past (was/were)</td>
+            </tr>
+            <tr>
+                <td>Present Continuous</td>
+                <td>Past Continuous</td>
+            </tr>
+            <tr>
+                <td>Simple Past</td>
+                <td>Past Perfect</td>
+            </tr>
+            <tr>
+                <td>Will / Can</td>
+                <td>Would / Could</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="box">
+        <strong>Transformation Example:</strong><br>
+        Direct: "I am happy" <br>
+        Indirect: He said <strong>that</strong> he <strong>was</strong> happy.
+    </div>
+
+    <h3>Examples in Context</h3>
+    <ul>
+        <li>She said, "I am tired." → <strong>She said that she was tired.</strong></li>
+        <li>Ram said, "I will go to school." → <strong>Ram said that he would go to school.</strong></li>
+        <li>They said, "We are playing." → <strong>They said that they were playing.</strong></li>
+        <li>Teacher said, "The earth is round." → <strong>Teacher said that the earth is round.</strong> <em>(Note: Facts don't change tense!)</em></li>
+    </ul>
+<h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Indirect_speech" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+    
+
+</div>
+
+</body>
+</html>

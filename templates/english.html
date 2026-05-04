@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Mastery | Learning Path</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #f1f5f9;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #1e1b4b, transparent),
+                              radial-gradient(circle at bottom left, #1e1b4b, transparent);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logo { font-weight: 800; font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        h2 {
+    font-size: 3rem;
+    margin: 0;
+    /* The colors you chose */
+    background: linear-gradient(to right, #818cf8, #f472b6);
+    
+    /* Standard property for future-proofing */
+    background-clip: text;
+    /* Webkit version for current Chrome, Safari, and Edge support */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    font-weight: 900;
+}
+        .subtitle { color: #94a3b8; margin-top: 10px; font-size: 1.1rem; }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .topic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon { font-size: 2rem; margin-bottom: 5px; }
+        .topic-name { font-weight: 700; font-size: 1.1rem; }
+        .badge { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+
+        @media (max-width: 600px) {
+            nav { padding: 15px 20px; }
+            h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/dashboard" class="nav-logo">Mastery.en</a>
+    <div class="nav-links">
+        <a href="/dashboard">Home</a>
+        <a href="/python" style="color: var(--secondary)">Python Mode</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<header>
+    <h2>English Grammar</h2>
+    <p class="subtitle">Complete your journey to fluent communication.</p>
+</header>
+
+<div class="grid">
+    <a href="/english/noun" class="topic-card">
+        <span class="icon">👤</span>
+        <span class="topic-name">Noun</span>
+        <span class="badge">Naming</span>
+    </a>
+    <a href="/english/pronoun" class="topic-card">
+        <span class="icon">🔄</span>
+        <span class="topic-name">Pronoun</span>
+        <span class="badge">Replacements</span>
+    </a>
+    <a href="/english/verb" class="topic-card">
+        <span class="icon">🏃</span>
+        <span class="topic-name">Verb</span>
+        <span class="badge">Action</span>
+    </a>
+    <a href="/english/adjective" class="topic-card">
+        <span class="icon">🎨</span>
+        <span class="topic-name">Adjective</span>
+        <span class="badge">Description</span>
+    </a>
+    <a href="/english/adverb" class="topic-card">
+        <span class="icon">⚡</span>
+        <span class="topic-name">Adverb</span>
+        <span class="badge">Modification</span>
+    </a>
+    <a href="/english/subject" class="topic-card">
+        <span class="icon">🏗️</span>
+        <span class="topic-name">Subject</span>
+        <span class="badge">The Doer</span>
+    </a>
+    <a href="/english/object" class="topic-card">
+        <span class="icon">🎯</span>
+        <span class="topic-name">Object</span>
+        <span class="badge">The Receiver</span>
+    </a>
+    <a href="/english/preposition" class="topic-card">
+        <span class="icon">📍</span>
+        <span class="topic-name">Preposition</span>
+        <span class="badge">Location</span>
+    </a>
+    <a href="/english/active" class="topic-card">
+        <span class="icon">📢</span>
+        <span class="topic-name">Active Voice</span>
+        <span class="badge">Direct</span>
+    </a>
+    <a href="/english/passive" class="topic-card">
+        <span class="icon">💤</span>
+        <span class="topic-name">Passive Voice</span>
+        <span class="badge">Indirect</span>
+    </a>
+    <a href="/english/direct" class="topic-card">
+        <span class="icon">💬</span>
+        <span class="topic-name">Direct Speech</span>
+        <span class="badge">Quoted</span>
+    </a>
+    <a href="/english/indirect" class="topic-card">
+        <span class="icon">👂</span>
+        <span class="topic-name">Indirect Speech</span>
+        <span class="badge">Reported</span>
+    </a>
+    <a href="/english/tenses_table" class="topic-card">
+        <span class="icon">⏳</span>
+        <span class="topic-name">Tenses</span>
+        <span class="badge">Timeline</span>
+    </a>
+    <a href="/english/ifclause" class="topic-card">
+        <span class="icon">🤔</span>
+        <span class="topic-name">If Clause</span>
+        <span class="badge">Conditions</span>
+    </a>
+    <a href="/english/error" class="topic-card">
+        <span class="icon">🔎</span>
+        <span class="topic-name">Spot Error</span>
+        <span class="badge">Analysis</span>
+    </a>
+</div>
+<nav>
+     <div style="display: flex; gap: 20px;">
+        <a href="/dashboard" style="text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.9rem;">🏠 Dashboard</a>
+        <a href="/logout" style="text-decoration: none; color: #ef4444; font-weight: 600; font-size: 0.9rem;">🚪 Logout</a>
+    </div>
+</nav>
+</body>
+</html>

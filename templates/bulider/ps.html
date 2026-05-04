@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStation Legacy & Modern Builder</title>
+
+    <style>
+        :root {
+            --ps-blue: #003791;
+            --ps-light-blue: #0072ce;
+            --bg-color: #050505;
+            --luxury-gold: #d4af37;
+            --card-bg: rgba(20, 20, 20, 0.8);
+            --card-border: rgba(0, 114, 206, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, #001a3d, #000000 90%);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logo { font-weight: 900; color: var(--ps-light-blue); text-decoration: none; font-size: 1.2rem; }
+        .nav-links a { text-decoration: none; color: white; font-weight: 600; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--ps-light-blue); }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .header { grid-column: span 2; text-align: center; margin-bottom: 30px; }
+        
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #ffffff, var(--ps-light-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .configurator, .summary-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+        }
+
+        .category { margin-bottom: 25px; }
+        
+        label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--ps-light-blue);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            background: #111;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        select:hover { border-color: var(--luxury-gold); }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .total-row {
+            font-size: 2rem;
+            color: var(--luxury-gold);
+            font-weight: 800;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 18px;
+            background: var(--ps-light-blue);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover {
+            background: #0056a3;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 114, 206, 0.4);
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+            .header { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<nav>
+    <a href="/dashboard" class="nav-logo">🔵 PLAYSTATION HUB</a>
+    <div class="nav-links">
+        
+        <a href="/logout" style="color: #ef4444;">🚪 Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="header">
+        <h1>Ultimate Sony Legacy Builder</h1>
+        <p style="color: var(--text-secondary)">From PS1 Classics to the 24K Gold PS5 Pro Extreme.</p>
+    </div>
+
+    <!-- Main Selection -->
+    <div class="configurator">
+        
+        <div class="category">
+            <label>🕹️ Generation & Console</label>
+            <select class="ps-select" data-category="Console">
+                <optgroup label="Modern Era">
+                    <option value="PS5 Pro Standard" data-price="69990">PS5 Pro (2TB) - ₹69,990</option>
+                    <option value="PS5 Slim Disc Edition" data-price="54990">PS5 Slim Disc - ₹54,990</option>
+                    <option value="Caviar 24K Gold PS5 Pro" data-price="850000">Caviar 24K Gold Custom PS5 Pro - ₹8,50,000</option>
+                </optgroup>
+                <optgroup label="Legacy Era (Pre-Owned/Refurbished)">
+                    <option value="PS4 Pro 1TB" data-price="28000">PlayStation 4 Pro - ₹28,000</option>
+                    <option value="PS3 Super Slim" data-price="12000">PlayStation 3 (Super Slim) - ₹12,000</option>
+                    <option value="PS2 Slim" data-price="6500">PlayStation 2 (Slim) - ₹6,500</option>
+                    <option value="PS1 Original" data-price="4500">PlayStation 1 (Classic) - ₹4,500</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="category">
+            <label>📱 Handheld & Remote Play</label>
+            <select class="ps-select" data-category="Handheld">
+                <option value="None" data-price="0">No Handheld - ₹0</option>
+                <option value="PlayStation Portal" data-price="18990">PlayStation Portal - ₹18,990</option>
+                <option value="PS Vita (Slim)" data-price="14500">PS Vita (PCH-2000) - ₹14,500</option>
+                <option value="PSP 3000" data-price="7500">PSP 3000 (Piano Black) - ₹7,500</option>
+            </select>
+        </div>
+
+        <div class="category">
+            <label>🎮 Controllers & Inputs</label>
+            <select class="ps-select" data-category="Controller">
+                <option value="DualSense Standard" data-price="5990">1x DualSense Wireless - ₹5,990</option>
+                <option value="DualSense Edge" data-price="18990">1x DualSense Edge (Pro) - ₹18,990</option>
+                <option value="DualShock 4" data-price="4500">1x DualShock 4 (PS4) - ₹4,500</option>
+                <option value="Retro Bundle" data-price="3500">2x Retro Wired (PS1/PS2 Style) - ₹3,500</option>
+            </select>
+        </div>
+
+        <div class="category">
+            <label>👓 Reality & Audio</label>
+            <select class="ps-select" data-category="Audio/VR">
+                <option value="None" data-price="0">None - ₹0</option>
+                <option value="PS VR2 Bundle" data-price="57990">PlayStation VR2 + Horizon - ₹57,990</option>
+                <option value="Pulse Elite Headset" data-price="12990">Pulse Elite Wireless - ₹12,990</option>
+                <option value="Pulse Explore Buds" data-price="18990">Pulse Explore Earbuds - ₹18,990</option>
+            </select>
+        </div>
+
+        <div class="category">
+            <label>📺 Sony BRAVIA / LG Display</label>
+            <select class="ps-select" data-category="Display">
+                <option value="Existing Display" data-price="0">Use Existing Display - ₹0</option>
+                <option value="Sony Inzone M9" data-p="75000">Sony INZONE M9 4K Monitor - ₹75,000</option>
+                <option value="Sony BRAVIA 65' 4K" data-price="145000">Sony BRAVIA XR 65" 4K OLED - ₹1,45,000</option>
+                <option value="Samsung Odyssey G9" data-price="125000">Samsung 49" Curved Odyssey G9 - ₹1,25,000</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary-panel">
+        <h2 style="color: var(--ps-light-blue); margin-top: 0;">Vault Summary</h2>
+        <div id="receipt-list"></div>
+        <div class="total-divider" style="height: 1px; background: var(--card-border); margin: 20px 0;"></div>
+        <div class="total-row">
+            <span>Total</span>
+            <span id="final-price">₹0</span>
+        </div>
+        <button class="btn-order" onclick="alert('Added to Sony VIP Cart!')">Checkout Configuration</button>
+    </div>
+</div>
+
+<script>
+    const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+    function updateSummary() {
+        const selects = document.querySelectorAll('.ps-select');
+        const list = document.getElementById('receipt-list');
+        let total = 0;
+        list.innerHTML = '';
+
+        selects.forEach(s => {
+            const opt = s.options[s.selectedIndex];
+            const price = parseInt(opt.dataset.price || opt.dataset.p || 0);
+            const cat = s.dataset.category;
+            total += price;
+
+            if (price > 0 || cat === "Console") {
+                list.innerHTML += `
+                    <div class="receipt-item">
+                        <span>${cat}: ${opt.value}</span>
+                        <span style="color:white;">${price === 0 ? 'Included' : inr.format(price)}</span>
+                    </div>
+                `;
+            }
+        });
+
+        document.getElementById('final-price').innerText = inr.format(total);
+    }
+
+    document.querySelectorAll('.ps-select').forEach(el => el.addEventListener('change', updateSummary));
+    window.onload = updateSummary;
+</script>
+
+</body>
+</html>

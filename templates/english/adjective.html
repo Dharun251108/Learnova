@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjective</title>
+    <!-- Importing a modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --text-main: #ffffff;
+            --text-muted: #e2e8f0;
+            --accent-yellow: #fde047;
+            --accent-cyan: #67e8f9;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --btn-bg: #f97316;
+            --btn-hover: #ea580c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Modern vibrant gradient */
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 20px;
+            /* Enhanced glassmorphism */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 100%;
+            /* Subtle entrance animation */
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--accent-yellow);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--accent-cyan);
+            margin: 25px 0 15px 0;
+            font-size: 1.3rem;
+            font-weight: 500;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 5px;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-cyan);
+            margin: 15px 0;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Modern Tags for "Types" */
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Clean list styling for Rules & Examples */
+        ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+
+        /* Modernized Button */
+        a.btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            background: var(--btn-bg);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+
+        a.btn-back:hover {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 25px 20px; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Adjective</h2>
+
+    <h3>Definition</h3>
+    <p>An adjective is a word that modifies or describes a noun.</p>
+
+    <div class="box">
+        ✔ It gives more information about a person, place, or thing.
+    </div>
+
+    <h3>Types</h3>
+    <div class="tag-container">
+        <span class="tag"><strong>Descriptive</strong> (big, small)</span>
+        <span class="tag"><strong>Quantity</strong> (some, many)</span>
+        <span class="tag"><strong>Number</strong> (one, two)</span>
+        <span class="tag"><strong>Possessive</strong> (my, your)</span>
+        <span class="tag"><strong>Demonstrative</strong> (this, that)</span>
+    </div>
+
+    <h3>Rules</h3>
+    <ul>
+        <li>Adjectives usually come before the noun they describe.</li>
+        <li>They can be used to compare things (e.g., big, bigger, biggest).</li>
+        <li>Do not use double comparisons (e.g., <em>more better</em> ❌).</li>
+    </ul>
+
+    <div class="box">
+        <strong>Comparison Example:</strong><br>
+        Big → Bigger → Biggest
+    </div>
+
+    <h3>Basic Examples</h3>
+    <ul>
+        <li><strong>Big</strong> house</li>
+        <li><strong>Red</strong> car</li>
+        <li><strong>Happy</strong> boy</li>
+    </ul>
+
+    <h3>In a Sentence</h3>
+    <ul>
+        <li>She has a <strong>beautiful</strong> dress.</li>
+        <li>This is a <strong>small</strong> box.</li>
+        <li>He is a <strong>clever</strong> student.</li>
+    </ul>
+    <h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Adjective" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+
+    
+
+</div>
+
+</body>
+</html>

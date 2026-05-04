@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Types | Dark Edition</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212; /* Deep Dark Background */
+            color: #e0e0e0;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 800px;
+            margin: auto;
+            border: 1px solid #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #bb86fc; /* Soft Purple */
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: #03dac6; /* Teal Accent */
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #b0b0b0;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: #252525;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #bb86fc;
+            transition: transform 0.2s;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            background: #2d2d2d;
+        }
+
+        code {
+            background: #000;
+            color: #ff79c6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #121212;
+            background: #03dac6;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #018786;
+            box-shadow: 0 0 15px rgba(3, 218, 198, 0.4);
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+    <h2>Data Types</h2>
+    <p>In programming, a <strong>data type</strong> is a classification that specifies which type of value a variable has and what type of mathematical, relational, or logical operations can be applied to it without causing an error.</p>
+
+    <h3>1. Numeric Types</h3>
+    <div class="data-grid">
+        <div class="box">
+            <strong>Integer (<code>int</code>)</strong><br>
+            Whole numbers without decimals.<br>
+            <em>Example:</em> <code>x = 5</code>
+        </div>
+        <div class="box">
+            <strong>Float (<code>float</code>)</strong><br>
+            Numbers with decimal points.<br>
+            <em>Example:</em> <code>y = 10.5</code>
+        </div>
+        <div class="box">
+            <strong>Complex (<code>complex</code>)</strong><br>
+            Real and imaginary parts.<br>
+            <em>Example:</em> <code>z = 1j</code>
+        </div>
+    </div>
+
+    <h3>2. Sequence & Collection Types</h3>
+    <div class="data-grid">
+        <div class="box">
+            <strong>String (<code>str</code>)</strong><br>
+            Text wrapped in quotes.<br>
+            <em>Example:</em> <code>"Hello World"</code>
+        </div>
+        <div class="box">
+            <strong>List (<code>list</code>)</strong><br>
+            Ordered, mutable collection.<br>
+            <em>Example:</em> <code>[1, 2, 3]</code>
+        </div>
+        <div class="box">
+            <strong>Dictionary (<code>dict</code>)</strong><br>
+            Key-Value pairs.<br>
+            <em>Example:</em> <code>{"id": 1}</code>
+        </div>
+    </div>
+
+    <h3>3. Logical Types</h3>
+    <div class="box">
+        <strong>Boolean (<code>bool</code>)</strong><br>
+        Represents truth values: <code>True</code> or <code>False</code>.
+    </div>
+<h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Data_type" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+    
+</div>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Variables | Study Guide</title>
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent: #f59e0b; /* Amber for variables/storage */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top right, #fff7ed, #f8fafc);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h3 {
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+            margin-top: 35px;
+            font-size: 1.3rem;
+        }
+
+        p, li {
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .rule-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+        }
+
+        .rule-card strong {
+            color: #ef4444; /* Red for rules/constraints */
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 40px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .tag {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+    <h2>Variables</h2>
+
+    <h3>The Concept</h3>
+    <p>Think of a variable as a <strong>labeled box</strong>. You put data inside the box, and you use the label (the name) to find and use that data later. In Python, variables are created the moment you first assign a value to them.</p>
+
+    <h3>Naming Rules</h3>
+    <div class="concept-grid">
+        <div class="rule-card">
+            <strong>Characters</strong>
+            Must start with a letter or underscore (_). Numbers are okay, but not at the start.
+        </div>
+        <div class="rule-card">
+            <strong>No Spaces</strong>
+            Use <code>snake_case</code> (underscores) to separate words in a variable name.
+        </div>
+        <div class="rule-card">
+            <strong>Reserved Words</strong>
+            You cannot use Python keywords like <code>if</code>, <code>else</code>, or <code>def</code>.
+        </div>
+    </div>
+
+    <h3>Syntax & Usage</h3>
+    <div class="code-block">
+        # Assignment: name = value<br>
+        player_score = 100 <br>
+        user_name = "Alex"<br>
+        is_logged_in = True<br><br>
+        # You can change the value later<br>
+        player_score = 105
+    </div>
+
+    <h3>Best Practices</h3>
+    <ul>
+        <li><span class="tag">Descriptive Names</span> Use <code>price_per_item</code> instead of just <code>p</code>.</li>
+        <li><span class="tag">Case Sensitivity</span> <code>myVar</code> and <code>myvar</code> are two different boxes!</li>
+        <li><span class="tag">Dynamic Typing</span> In Python, you don't need to declare the data type; Python figures it out automatically.</li>
+    </ul>
+
+    <h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Variable_(computer_science)" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+
+    
+</div>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>File Handling | Dark Mode</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0f172a; /* Deep Navy Dark */
+            color: #f8fafc;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            max-width: 800px;
+            margin: auto;
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8; /* Sky Blue */
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            color: #fbbf24; /* Amber Accent */
+            border-left: 4px solid #fbbf24;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .code-block {
+            background: #000000;
+            color: #4ade80; /* Neon Green */
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+            border: 1px solid #1e293b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #0f172a;
+            background: #38bdf8;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #0ea5e9;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>File Handling</h2>
+
+    <h3>Overview</h3>
+    <p>File handling allows you to create, read, update, and delete files stored on the local file system. In Python, the <code>open()</code> function is the primary tool for this.</p>
+
+    <h3>Basic Syntax</h3>
+    <div class="code-block">
+        file_object = open("filename.txt", "mode")
+    </div>
+
+    <h3>Access Modes</h3>
+    <table>
+        <tr>
+            <th>Mode</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><code>'r'</code></td>
+            <td><strong>Read:</strong> Default. Opens for reading; error if file doesn't exist.</td>
+        </tr>
+        <tr>
+            <td><code>'w'</code></td>
+            <td><strong>Write:</strong> Opens for writing; creates file or overwrites existing content.</td>
+        </tr>
+        <tr>
+            <td><code>'a'</code></td>
+            <td><strong>Append:</strong> Opens for writing; adds data to the end of the file.</td>
+        </tr>
+        <tr>
+            <td><code>'rb' / 'wb'</code></td>
+            <td><strong>Binary:</strong> Used for non-text files like images or PDFs.</td>
+        </tr>
+    </table>
+
+    <h3>Best Practice: The <code>with</code> Statement</h3>
+    <p>Using <code>with</code> ensures the file is properly closed automatically, even if an error occurs.</p>
+    <div class="code-block">
+        with open("data.txt", "r") as f:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;content = f.read()<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;print(content)
+    </div>
+<h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/File_handling_in_C" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background: var(--card-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; margin-bottom: 20px;">
+    <div style="font-weight: 800; color: var(--primary); font-size: 1.2rem;">🐍 PyLearn</div>
+    <div style="display: flex; gap: 20px;">
+        <!-- THIS IS YOUR DASHBOARD CONNECTION -->
+        
+        
+    </div>
+
+</nav>
+</body>
+</html>

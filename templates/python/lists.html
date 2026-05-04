@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Functions | Study Guide</title>
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #4f46e5;
+            --bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent: #10b981; /* Emerald green for logic/functions */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at bottom left, #ecfdf5, #f8fafc);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h3 {
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+            margin-top: 35px;
+            font-size: 1.3rem;
+        }
+
+        p, li {
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            margin: 15px 0;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        /* Syntax highlighting feel */
+        .keyword { color: #c678dd; }
+        .func-name { color: #61afef; }
+        .comment { color: #5c6370; font-style: italic; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .feature-card b {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 40px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .tag {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+    <h2>Python Functions</h2>
+
+    <h3>Definition</h3>
+    <p>A function is a "sub-program"—a reusable block of code that only runs when it is called. Functions help decompose complex problems into smaller, manageable pieces (Modular Programming).</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <b>Reusability</b>
+            Write once, use many times. Prevents "DRY" (Don't Repeat Yourself) violations.
+        </div>
+        <div class="feature-card">
+            <b>Abstraction</b>
+            You don't need to know <i>how</i> a function works internally to use it.
+        </div>
+        <div class="feature-card">
+            <b>Organization</b>
+            Keeps your script clean and readable by grouping related logic.
+        </div>
+    </div>
+
+    <h3>Syntax & Structure</h3>
+    <div class="code-block">
+        <span class="keyword">def</span> <span class="func-name">greet_user</span>(name):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># This is the function body</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;print(f"Hello, {name}!")<br><br>
+        greet_user("Alice") <span class="comment"># Function Call</span>
+    </div>
+
+    <h3>Key Components</h3>
+    <ul>
+        <li><span class="tag">def</span> The keyword used to declare a function.</li>
+        <li><span class="tag">Parameters</span> Variables listed inside the parentheses in the definition.</li>
+        <li><span class="tag">Arguments</span> The actual values sent to the function when called.</li>
+        <li><span class="tag">return</span> Sends a result back to the caller and exits the function.</li>
+    </ul>
+
+    <h3>The Return Statement</h3>
+    <p>Functions often process data and need to give a result back rather than just printing it.</p>
+    <div class="code-block">
+        <span class="keyword">def</span> <span class="func-name">add_numbers</span>(a, b):<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> a + b<br><br>
+        result = add_numbers(10, 5)<br>
+        print(result) <span class="comment"># Outputs: 15</span>
+    </div>
+
+    <h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/List_(abstract_data_type)" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+
+    
+</div>
+
+</body>
+</html>

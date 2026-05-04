@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro-Build Configurator | Specialist Gear</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.7);
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 0% 0%, #1e1b4b 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, #1e1b4b 0%, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Elaborated Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; color: var(--accent); }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-left: 2rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        .section-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            letter-spacing: 0.05rem;
+        }
+
+        select {
+            background: #1e293b;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            padding: 0.8rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+        /* Summary & Receipt */
+        .summary-sticky { position: sticky; top: 100px; height: fit-content; }
+        
+        .build-status {
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .price-display {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--success);
+            margin: 1rem 0;
+            text-align: right;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .item-row span:last-child { font-weight: 700; }
+
+        .btn-action {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 10px 20px var(--accent-glow); }
+
+        @media (max-width: 1000px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<nav>
+    <div class="nav-brand">MASTERBUILD PRO</div>
+    <div class="nav-links">
+        
+        <a href="/logout" style="color: #ef4444;">Logout</a>
+    </div>
+</nav>
+
+<div class="main-layout">
+    <!-- Configurator Section -->
+    <div class="section-box">
+        <h2 style="margin-top: 0; background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Component Selection</h2>
+        
+        <div class="grid-inputs">
+            <!-- CPU -->
+            <div class="category-group">
+                <label>⚡ CPU (Processor)</label>
+                <select class="builder-select" data-cat="CPU">
+                    <option value="Intel i3-12100F" data-p="8200">Intel Core i3-12100F (Budget) - ₹8,200</option>
+                    <option value="AMD Ryzen 5 7600" data-p="18900" selected>AMD Ryzen 5 7600 (Gamer Choice) - ₹18,900</option>
+                    <option value="Intel i7-14700K" data-p="39500">Intel Core i7-14700K (Pro) - ₹39,500</option>
+                    <option value="AMD Ryzen 9 7950X3D" data-p="64000">AMD Ryzen 9 7950X3D (God Tier) - ₹64,000</option>
+                </select>
+            </div>
+
+            <!-- GPU -->
+            <div class="category-group">
+                <label>🎮 GPU (Graphics)</label>
+                <select class="builder-select" data-cat="GPU">
+                    <option value="MSI GTX 1650" data-p="12500">MSI Ventus GTX 1650 (Entry) - ₹12,500</option>
+                    <option value="Zotac RTX 4060" data-p="29500">Zotac RTX 4060 8GB (Mainstream) - ₹29,500</option>
+                    <option value="ASUS Dual RTX 4070 Super" data-p="61000" selected>ASUS Dual RTX 4070 Super - ₹61,000</option>
+                    <option value="ROG Strix RTX 4090" data-p="215000">ROG Strix RTX 4090 24GB (Elite) - ₹2,15,000</option>
+                </select>
+            </div>
+
+            <!-- Motherboard -->
+            <div class="category-group">
+                <label>🏗️ Motherboard</label>
+                <select class="builder-select" data-cat="Motherboard">
+                    <option value="MSI H610M-E" data-p="7200">MSI PRO H610M-E (Budget) - ₹7,200</option>
+                    <option value="MSI MAG B650 Tomahawk" data-p="21500" selected>MSI MAG B650 Tomahawk WiFi - ₹21,500</option>
+                    <option value="ROG Strix X670E-E" data-p="49000">ROG Strix X670E-E Gaming WiFi - ₹49,000</option>
+                </select>
+            </div>
+
+            <!-- RAM -->
+            <div class="category-group">
+                <label>⚡ RAM (Memory)</label>
+                <select class="builder-select" data-cat="RAM">
+                    <option value="8GB DDR4 3200" data-p="2100">8GB DDR4 Crucial (Budget) - ₹2,100</option>
+                    <option value="16GB DDR5 6000" data-p="5800">16GB DDR5 Corsair Vengeance - ₹5,800</option>
+                    <option value="32GB DDR5 G.Skill Trident" data-p="12500" selected>32GB G.Skill Trident Z5 RGB - ₹12,500</option>
+                </select>
+            </div>
+
+            <!-- Monitor -->
+            <div class="category-group">
+                <label>🖥️ Monitor</label>
+                <select class="builder-select" data-cat="Monitor">
+                    <option value="Samsung 24F350" data-p="8500">Samsung 24" Flat 1080p - ₹8,500</option>
+                    <option value="MSI G27C4 Curved" data-p="17900" selected>MSI 27" Curved 165Hz - ₹17,900</option>
+                    <option value="ROG Swift PG32UQR" data-p="95000">ROG Swift 32" 4K 144Hz - ₹95,000</option>
+                </select>
+            </div>
+
+            <!-- Keyboard -->
+            <div class="category-group">
+                <label>⌨️ Mechanical Keyboard</label>
+                <select class="builder-select" data-cat="Keyboard">
+                    <option value="Redgear Shadow" data-p="2400">Redgear Shadow Blade - ₹2,400</option>
+                    <option value="Keychron K2" data-p="8500" selected>Keychron K2 Wireless Mech - ₹8,500</option>
+                    <option value="ROG Strix Flare II" data-p="15500">ROG Strix Flare II Animate - ₹15,500</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary-sticky">
+        <div class="section-box">
+            <h3 style="margin-top:0">System Analysis</h3>
+            <div class="build-status" id="status-box">
+                <small id="tier-label">MID-RANGE BUILD</small>
+                <div style="font-weight: 800; font-size: 0.9rem;" id="status-msg">Optimal for 1440p Gaming</div>
+            </div>
+
+            <div id="receipt-area">
+                <!-- Items populated by JS -->
+            </div>
+
+            <div class="price-display" id="total-val">₹0</div>
+            
+            <button class="btn-action" onclick="alert('Configuration Exported!')">Save Build</button>
+            <button class="btn-action" style="background: transparent; border: 1px solid var(--border); margin-top: 0.5rem;" onclick="window.print()">Print Receipt</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+    function updateBuild() {
+        const selects = document.querySelectorAll('.builder-select');
+        const receipt = document.getElementById('receipt-area');
+        let total = 0;
+        
+        receipt.innerHTML = '';
+
+        selects.forEach(s => {
+            const opt = s.options[s.selectedIndex];
+            const price = parseInt(opt.dataset.p);
+            const cat = s.dataset.cat;
+            total += price;
+
+            receipt.innerHTML += `
+                <div class="item-row">
+                    <span style="color: var(--text-dim)">${cat}</span>
+                    <span>${opt.value}</span>
+                </div>
+            `;
+        });
+
+        document.getElementById('total-val').innerText = inr.format(total);
+        updateStatus(total);
+    }
+
+    function updateStatus(total) {
+        const box = document.getElementById('status-box');
+        const label = document.getElementById('tier-label');
+        const msg = document.getElementById('status-msg');
+
+        if(total < 60000) {
+            label.innerText = "BUDGET BUILD";
+            msg.innerText = "Target: 1080p Competitive Gaming";
+            box.style.borderLeftColor = "#10b981";
+        } else if (total < 180000) {
+            label.innerText = "ENTHUSIAST BUILD";
+            msg.innerText = "Target: 1440p Ultra / 4K Ready";
+            box.style.borderLeftColor = "#6366f1";
+        } else {
+            label.innerText = "EXTREME BUILD";
+            msg.innerText = "Target: 4K Raytracing / Workstation";
+            box.style.borderLeftColor = "#f59e0b";
+        }
+    }
+
+    document.querySelectorAll('.builder-select').forEach(el => el.addEventListener('change', updateBuild));
+    window.onload = updateBuild;
+</script>
+
+</body>
+</html>

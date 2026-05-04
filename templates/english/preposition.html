@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prepositions Master Guide</title>
+    <!-- Modern Font Integration -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --text-main: #ffffff;
+            --text-muted: #fef2f2;
+            --accent-yellow: #fde047;
+            --accent-cyan: #22d3ee;
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --btn-orange: #f97316;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Modernized Pink-to-Peach Gradient */
+            background: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            padding: 45px;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            max-width: 750px;
+            width: 100%;
+            animation: slideUp 0.7s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--accent-yellow);
+            font-size: 2.5rem;
+            margin-bottom: 35px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--accent-cyan);
+            margin: 30px 0 15px 0;
+            font-size: 1.4rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .hero-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent-cyan);
+            margin-bottom: 30px;
+        }
+
+        /* Type Cards */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .type-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .type-card strong {
+            display: block;
+            color: var(--accent-yellow);
+            margin-bottom: 5px;
+        }
+
+        /* Example Lists */
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        ul li::before {
+            content: "📍";
+            position: absolute;
+            left: 0;
+        }
+
+        .emphasis {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 40px;
+            text-decoration: none;
+            color: white;
+            background: var(--btn-orange);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-back:hover {
+            transform: scale(1.05);
+            background: #ea580c;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 25px; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Preposition</h2>
+
+    <h3>What is a Preposition?</h3>
+    <p>A preposition is a word used to connect nouns, pronouns, or phrases to other words within a sentence.</p>
+
+    <div class="hero-box">
+        ✔ It acts as a bridge to show <strong>position</strong>, <strong>direction</strong>, or <strong>time</strong>.
+    </div>
+
+    <h3>Types of Prepositions</h3>
+    <div class="types-grid">
+        <div class="type-card">
+            <strong>Place</strong>
+            in, on, under, behind
+        </div>
+        <div class="type-card">
+            <strong>Time</strong>
+            at, on, in, during
+        </div>
+        <div class="type-card">
+            <strong>Direction</strong>
+            to, into, onto, towards
+        </div>
+    </div>
+
+    <h3>Spatial Relations</h3>
+    <ul>
+        <li>The book is <span class="emphasis">on</span> the table.</li>
+        <li>The cat is sleeping <span class="emphasis">under</span> the chair.</li>
+        <li>The ball is <span class="emphasis">in</span> the box.</li>
+        <li>She is sitting <span class="emphasis">beside</span> me.</li>
+    </ul>
+
+    <h3>Time & Movement</h3>
+    <ul>
+        <li>We will meet <span class="emphasis">at</span> 5 PM.</li>
+        <li>He jumped <span class="emphasis">into</span> the swimming pool.</li>
+        <li>The plane flew <span class="emphasis">above</span> the clouds.</li>
+        <li>I was born <span class="emphasis">in</span> October.</li>
+    </ul>
+<h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Preposition_and_postposition" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+    
+
+</div>
+
+</body>
+</html>

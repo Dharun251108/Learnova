@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Tic Tac Toe</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-muted: #94a3b8;
+            --color-x: #0ea5e9; /* Neon Blue */
+            --color-o: #f43f5e; /* Neon Rose */
+            --win-bg: rgba(16, 185, 129, 0.15); /* Emerald Tint */
+            --win-border: #10b981;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1e293b 0%, #0b0f19 100%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .nav-back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .nav-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .game-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        /* Ambient glows behind the board */
+        .ambient-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: var(--color-x);
+            filter: blur(90px);
+            opacity: 0.2;
+            border-radius: 50%;
+            top: -20%;
+            left: -10%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .ambient-glow.right {
+            background: var(--color-o);
+            top: auto;
+            bottom: -20%;
+            left: auto;
+            right: -10%;
+        }
+
+        .game-container {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 18px 22px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0 0 12px 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .settings select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: 1px solid var(--glass-border);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            margin-bottom: 12px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+            transition: border-color 0.3s;
+            appearance: none;
+        }
+
+        .settings select:focus, .settings select:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .settings select option {
+            background: #1e293b;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .score-box {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .score-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .score-number {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        #score-player { color: var(--color-x); text-shadow: 0 0 10px rgba(14, 165, 233, 0.4); }
+        #score-ai { color: var(--color-o); text-shadow: 0 0 10px rgba(244, 63, 94, 0.4); }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            -webkit-user-select: none;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+            touch-action: manipulation;
+        }
+
+        .cell:hover:not(.occupied) {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .cell.x {
+            color: var(--color-x);
+            text-shadow: 0 0 20px var(--color-x);
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cell.o {
+            color: var(--color-o);
+            text-shadow: 0 0 20px var(--color-o);
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .cell.occupied { cursor: default; }
+
+        .cell.winning-cell {
+            background: var(--win-bg);
+            border-color: var(--win-border);
+            transform: scale(1.05);
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2), inset 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .status {
+            height: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .btn-reset {
+            padding: 11px 20px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            color: white;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-reset:hover, .btn-reset:active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 500px) {
+            .cell { font-size: 45px; border-radius: 12px; }
+            h1 { font-size: 26px; }
+            .game-container { padding: 25px 20px; border-radius: 20px; }
+            body { padding: 20px 15px; } 
+            .nav-back { top: 10px; left: 10px; font-size: 14px; padding: 8px 15px; }
+            .game-wrapper { margin-top: 60px; }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="/games" class="nav-back">⬅ Back to Games</a>
+
+    <div class="game-wrapper">
+        <div class="ambient-glow"></div>
+        <div class="ambient-glow right"></div>
+
+        <div class="game-container">
+            <h1>Holo Tic Tac Toe</h1>
+
+            <div class="settings">
+                <select id="difficulty" aria-label="Difficulty">
+                    <option value="easy">Difficulty: Easy (Random)</option>
+                    <option value="medium">Difficulty: Medium</option>
+                    <option value="hard" selected>Difficulty: Unbeatable (Minimax)</option>
+                </select>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score-box">
+                    <span class="score-label">You (X)</span>
+                    <span class="score-number" id="score-player">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="score-label">Draws</span>
+                    <span class="score-number" id="score-draws" style="color: #94a3b8">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="score-label">AI (O)</span>
+                    <span class="score-number" id="score-ai">0</span>
+                </div>
+            </div>
+
+            <div class="board" id="board">
+                <!-- Cells generated by JS -->
+            </div>
+
+            <div class="status" id="status">Awaiting Input...</div>
+
+            <button class="btn-reset" onclick="game.resetBoard()">Reboot Match</button>
+        </div>
+    </div>
+
+    <script>
+        // Audio Context Setup (Lazy loaded to prevent browser blocking on mobile)
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'x') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1000, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'o') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.15);
+                } else if (type === 'win') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(800, audioCtx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.5);
+                }
+            } catch(e) {
+                // Ignore audio errors on strict browsers
+                console.log("Audio play blocked");
+            }
+        }
+
+        class TicTacToe {
+            constructor() {
+                this.boardElement = document.getElementById("board");
+                this.statusElement = document.getElementById("status");
+                this.difficultySelect = document.getElementById("difficulty");
+
+                this.scores = { player: 0, ai: 0, draws: 0 };
+                this.winPatterns = [
+                    [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+                    [0, 3, 6], [1, 4, 7], [2, 5, 8], // Cols
+                    [0, 4, 8], [2, 4, 6]             // Diagonals
+                ];
+
+                this.initBoard();
+                this.resetBoard();
+            }
+
+            initBoard() {
+                this.boardElement.innerHTML = '';
+                for (let i = 0; i < 9; i++) {
+                    let cell = document.createElement("div");
+                    cell.className = "cell";
+                    cell.dataset.index = i;
+                    // Support touch events explicitly for mobile responsiveness
+                    cell.addEventListener("pointerdown", () => this.handlePlayerMove(i));
+                    this.boardElement.appendChild(cell);
+                }
+                this.cells = document.querySelectorAll(".cell");
+            }
+
+            resetBoard() {
+                this.board = ["", "", "", "", "", "", "", "", ""];
+                this.gameOver = false;
+                this.isPlayerTurn = true;
+                this.statusElement.innerText = "System Ready (X)";
+                this.statusElement.style.color = "var(--text-muted)";
+                this.statusElement.style.textShadow = "none";
+
+                this.cells.forEach(cell => {
+                    cell.innerText = "";
+                    cell.className = "cell";
+                });
+            }
+
+            handlePlayerMove(index) {
+                if (this.board[index] !== "" || this.gameOver || !this.isPlayerTurn) return;
+
+                playSound('x');
+                this.makeMove(index, "X");
+
+                if (!this.checkGameState()) {
+                    this.isPlayerTurn = false;
+                    this.statusElement.innerText = "Neural Net Processing...";
+                    setTimeout(() => this.makeAIMove(), 400);
+                }
+            }
+
+            makeMove(index, player) {
+                this.board[index] = player;
+                const cell = this.cells[index];
+                cell.innerText = player;
+                cell.classList.add("occupied", player.toLowerCase());
+            }
+
+            makeAIMove() {
+                if (this.gameOver) return;
+
+                let bestMove;
+                const difficulty = this.difficultySelect.value;
+                const emptySpots = this.board.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+
+                if (difficulty === "easy") {
+                    bestMove = emptySpots[Math.floor(Math.random() * emptySpots.length)];
+                }
+                else if (difficulty === "medium") {
+                    if (Math.random() < 0.4) {
+                        bestMove = emptySpots[Math.floor(Math.random() * emptySpots.length)];
+                    } else {
+                        bestMove = this.getBestMove();
+                    }
+                }
+                else {
+                    bestMove = this.getBestMove();
+                }
+
+                playSound('o');
+                this.makeMove(bestMove, "O");
+
+                if (!this.checkGameState()) {
+                    this.isPlayerTurn = true;
+                    this.statusElement.innerText = "Your turn (X)";
+                }
+            }
+
+            evaluateWin(boardState) {
+                for (let pattern of this.winPatterns) {
+                    const [a, b, c] = pattern;
+                    if (boardState[a] && boardState[a] === boardState[b] && boardState[a] === boardState[c]) {
+                        return boardState[a];
+                    }
+                }
+                if (!boardState.includes("")) return "tie";
+                return null;
+            }
+
+            minimax(boardState, depth, isMaximizing) {
+                let result = this.evaluateWin(boardState);
+
+                if (result === "O") return 10 - depth;
+                if (result === "X") return depth - 10;
+                if (result === "tie") return 0;
+
+                if (isMaximizing) {
+                    let bestScore = -Infinity;
+                    for (let i = 0; i < 9; i++) {
+                        if (boardState[i] === "") {
+                            boardState[i] = "O";
+                            let score = this.minimax(boardState, depth + 1, false);
+                            boardState[i] = "";
+                            bestScore = Math.max(score, bestScore);
+                        }
+                    }
+                    return bestScore;
+                } else {
+                    let bestScore = Infinity;
+                    for (let i = 0; i < 9; i++) {
+                        if (boardState[i] === "") {
+                            boardState[i] = "X";
+                            let score = this.minimax(boardState, depth + 1, true);
+                            boardState[i] = "";
+                            bestScore = Math.min(score, bestScore);
+                        }
+                    }
+                    return bestScore;
+                }
+            }
+
+            getBestMove() {
+                let bestScore = -Infinity;
+                let move;
+
+                for (let i = 0; i < 9; i++) {
+                    if (this.board[i] === "") {
+                        this.board[i] = "O";
+                        let score = this.minimax(this.board, 0, false);
+                        this.board[i] = "";
+
+                        if (score > bestScore) {
+                            bestScore = score;
+                            move = i;
+                        }
+                    }
+                }
+                return move;
+            }
+
+            checkGameState() {
+                let winnerInfo = this.getWinningCells();
+
+                if (winnerInfo) {
+                    this.gameOver = true;
+
+                    winnerInfo.pattern.forEach(index => {
+                        this.cells[index].classList.add("winning-cell");
+                    });
+
+                    if (winnerInfo.winner === "X") {
+                        playSound('win');
+                        this.statusElement.innerText = "🎉 VICTORY ACHIEVED";
+                        this.statusElement.style.color = "var(--color-x)";
+                        this.statusElement.style.textShadow = "0 0 15px rgba(14, 165, 233, 0.5)";
+                        this.scores.player++;
+                        document.getElementById("score-player").innerText = this.scores.player;
+                    } else {
+                        playSound('win');
+                        this.statusElement.innerText = "🤖 AI DOMINATES";
+                        this.statusElement.style.color = "var(--color-o)";
+                        this.statusElement.style.textShadow = "0 0 15px rgba(244, 63, 94, 0.5)";
+                        this.scores.ai++;
+                        document.getElementById("score-ai").innerText = this.scores.ai;
+                    }
+                    return true;
+                }
+
+                if (!this.board.includes("")) {
+                    this.gameOver = true;
+                    this.statusElement.innerText = "STALEMATE";
+                    this.statusElement.style.color = "var(--text-muted)";
+                    this.scores.draws++;
+                    document.getElementById("score-draws").innerText = this.scores.draws;
+                    return true;
+                }
+
+                return false;
+            }
+
+            getWinningCells() {
+                for (let pattern of this.winPatterns) {
+                    const [a, b, c] = pattern;
+                    if (this.board[a] && this.board[a] === this.board[b] && this.board[a] === this.board[c]) {
+                        return { winner: this.board[a], pattern: pattern };
+                    }
+                }
+                return null;
+            }
+        }
+
+        // Initialize the game when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.game = new TicTacToe();
+        });
+    </script>
+</body>
+</html>

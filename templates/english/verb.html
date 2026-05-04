@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verb | Learning Grammar</title>
+    
+    <!-- Modern Font Integration -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Modern Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Modern Ocean Gradient */
+            background: radial-gradient(circle at top left, #00d2ff 0%, #3a7bd5 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            max-width: 750px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Typography */
+        h2 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            background: linear-gradient(to bottom, #ffffff, #c2e9fb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #ffd700;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #f1f5f9;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Callout Boxes */
+        .box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border-left: 5px solid #ffd700;
+            font-size: 1rem;
+            color: #e2e8f0;
+        }
+
+        /* Feature Lists */
+        ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        li:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        li::before {
+            content: '✦';
+            margin-right: 12px;
+            color: #00ffff;
+            font-size: 0.8rem;
+        }
+
+        /* Subject-Verb Comparison */
+        .comparison {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .comparison span {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px dashed rgba(0, 255, 255, 0.3);
+        }
+
+        /* Action Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            text-decoration: none;
+            color: white;
+            background: #ff9800;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px -5px rgba(255, 152, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #f57c00;
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px -5px rgba(255, 152, 0, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Verb</h2>
+
+    <h3>Definition</h3>
+    <p>A verb is a word used to describe an <strong>action</strong>, <strong>state</strong>, or <strong>occurrence</strong>.</p>
+
+    <div class="box">
+        💡 <strong>The Heart of Grammar:</strong> Without a verb, a sentence cannot express a complete thought. It tells us what the subject is doing or being.
+    </div>
+
+    <h3>Primary Types</h3>
+    <ul>
+        <li><strong>Action:</strong> physical/mental acts (run, think)</li>
+        <li><strong>Helping:</strong> clarifies tense (is, was, were)</li>
+        <li><strong>Linking:</strong> connects ideas (become, seem)</li>
+    </ul>
+
+    <h3>Core Rules</h3>
+    <ul>
+        <li>Verbs must agree with the subject in number</li>
+        <li>The tense must reflect the time of the action</li>
+        <li>Auxiliary verbs help form complex tenses</li>
+    </ul>
+
+    <div class="box">
+        <strong>Subject-Verb Agreement:</strong>
+        <div class="comparison">
+            <span>Singular: <strong>He runs</strong></span>
+            <span>Plural: <strong>They run</strong></span>
+        </div>
+    </div>
+
+    <h3>Usage Examples</h3>
+    <ul>
+        <li>He <strong>runs</strong> daily</li>
+        <li>She <strong>is</strong> incredibly happy</li>
+        <li>They <strong>are playing</strong> football</li>
+        <li>I <strong>write</strong> a letter</li>
+        <li>She <strong>became</strong> a doctor</li>
+    </ul>
+<h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Verb" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+    
+
+</div>
+
+</body>
+</html>

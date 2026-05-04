@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Currency Converter</title>
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background blobs */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            top: 10%;
+            left: 15%;
+            width: 300px;
+            height: 300px;
+            background: #38bdf8;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+
+        .blob-2 {
+            bottom: 10%;
+            right: 15%;
+            width: 350px;
+            height: 350px;
+            background: #818cf8;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(30px) scale(1.1) rotate(10deg);
+            }
+        }
+
+        .converter-card {
+            background: var(--card-bg);
+            padding: 40px 35px;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+            transition: transform 0.1s;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 1.5rem;
+
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+            /* fallback */
+            -webkit-text-fill-color: transparent;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 20px;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow), inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Remove arrows from number input */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .currency-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .currency-select-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .currency-select-wrapper label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        /* Custom select styling */
+        .custom-select {
+            position: relative;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .custom-select:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .custom-select img {
+            width: 24px;
+            height: 18px;
+            border-radius: 3px;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .custom-select span {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Native select overlay to handle actual choices */
+        select {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            appearance: none;
+        }
+
+        select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        .swap-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-top: 22px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .swap-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent);
+            transform: rotate(180deg) scale(1.1);
+            color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .result-area {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .result-amount {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent-glow);
+            margin-bottom: 5px;
+            letter-spacing: -1px;
+        }
+
+        .rate-info {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .loader {
+            font-size: 15px;
+            color: var(--text-secondary);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+    
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="converter-card" id="card">
+        <h2>
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                </path>
+            </svg>
+            Global Exchange
+        </h2>
+
+        <div class="input-group">
+            <label for="amount">Amount to Convert</label>
+            <input type="number" id="amount" value="1.00" min="0" step="any">
+        </div>
+
+        <div class="currency-controls">
+            <div class="currency-select-wrapper">
+                <label>From</label>
+                <div class="custom-select" id="custom-from">
+                    <img src="https://flagcdn.com/w40/us.png" id="flag-from" alt="US">
+                    <span id="label-from">USD</span>
+                    <select id="from"></select>
+                </div>
+            </div>
+
+            <button class="swap-btn" id="swap" aria-label="Swap currencies">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                </svg>
+            </button>
+
+            <div class="currency-select-wrapper">
+                <label>To</label>
+                <div class="custom-select" id="custom-to">
+                    <img src="https://flagcdn.com/w40/in.png" id="flag-to" alt="IN">
+                    <span id="label-to">INR</span>
+                    <select id="to"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-area">
+            <div id="result" class="loader">Fetching Live Rates...</div>
+            <div id="rate-info" class="rate-info"></div>
+        </div>
+    </div>
+
+    <script>
+        // 3D Tilt Effect on the card
+        const card = document.getElementById('card');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+            card.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // Simple audio for interactions
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playClickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.05);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        class CurrencyConverter {
+            constructor() {
+                this.amountInput = document.getElementById('amount');
+                this.fromSelect = document.getElementById('from');
+                this.toSelect = document.getElementById('to');
+                this.swapBtn = document.getElementById('swap');
+                this.resultDisplay = document.getElementById('result');
+                this.rateInfoDisplay = document.getElementById('rate-info');
+
+                this.flagFrom = document.getElementById('flag-from');
+                this.labelFrom = document.getElementById('label-from');
+                this.flagTo = document.getElementById('flag-to');
+                this.labelTo = document.getElementById('label-to');
+
+                this.rates = {};
+                this.apiUrl = 'https://api.exchangerate-api.com/v4/latest/USD';
+
+                // Mapping common currencies to 2-letter country codes for flags
+                this.countryMap = {
+                    'USD': 'us', 'EUR': 'eu', 'GBP': 'gb', 'INR': 'in', 'JPY': 'jp', 'CAD': 'ca',
+                    'AUD': 'au', 'CHF': 'ch', 'CNY': 'cn', 'NZD': 'nz', 'ZAR': 'za', 'BRL': 'br',
+                    'RUB': 'ru', 'KRW': 'kr', 'SGD': 'sg', 'MXN': 'mx', 'AED': 'ae', 'HKD': 'hk'
+                };
+
+                this.init();
+            }
+
+            async init() {
+                try {
+                    await this.fetchRates();
+                    this.populateDropdowns();
+                    this.setupEventListeners();
+                    this.calculate();
+                } catch (error) {
+                    this.resultDisplay.innerHTML = `<span style="color: #f43f5e; font-size: 16px;">Network Error</span>`;
+                }
+            }
+
+            async fetchRates() {
+                const response = await fetch(this.apiUrl);
+                const data = await response.json();
+                this.rates = data.rates;
+            }
+
+            populateDropdowns() {
+                const popularCurrencies = ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'CAD', 'AUD'];
+                const allCurrencies = Object.keys(this.rates);
+
+                const remainingCurrencies = allCurrencies
+                    .filter(c => !popularCurrencies.includes(c))
+                    .sort();
+
+                const currencyList = [...popularCurrencies, '---', ...remainingCurrencies];
+
+                let optionsHtml = '';
+                currencyList.forEach(c => {
+                    if (c === '---') optionsHtml += `<option disabled>───────</option>`;
+                    else optionsHtml += `<option value="${c}">${c}</option>`;
+                });
+
+                this.fromSelect.innerHTML = optionsHtml;
+                this.toSelect.innerHTML = optionsHtml;
+
+                this.fromSelect.value = 'USD';
+                this.toSelect.value = 'INR';
+            }
+
+            updateCustomSelects() {
+                const fromVal = this.fromSelect.value;
+                const toVal = this.toSelect.value;
+
+                this.labelFrom.innerText = fromVal;
+                this.labelTo.innerText = toVal;
+
+                const fromCountry = this.countryMap[fromVal] || fromVal.substring(0, 2).toLowerCase();
+                const toCountry = this.countryMap[toVal] || toVal.substring(0, 2).toLowerCase();
+
+                this.flagFrom.src = `https://flagcdn.com/w40/${fromCountry}.png`;
+                this.flagTo.src = `https://flagcdn.com/w40/${toCountry}.png`;
+            }
+
+            setupEventListeners() {
+                this.amountInput.addEventListener('input', () => this.calculate());
+
+                this.fromSelect.addEventListener('change', () => {
+                    playClickSound();
+                    this.updateCustomSelects();
+                    this.calculate();
+                });
+
+                this.toSelect.addEventListener('change', () => {
+                    playClickSound();
+                    this.updateCustomSelects();
+                    this.calculate();
+                });
+
+                this.swapBtn.addEventListener('click', () => {
+                    playClickSound();
+                    const temp = this.fromSelect.value;
+                    this.fromSelect.value = this.toSelect.value;
+                    this.toSelect.value = temp;
+                    this.updateCustomSelects();
+                    this.calculate();
+                });
+            }
+
+            calculate() {
+                const amount = parseFloat(this.amountInput.value);
+                const from = this.fromSelect.value;
+                const to = this.toSelect.value;
+
+                if (isNaN(amount) || amount <= 0) {
+                    this.resultDisplay.innerHTML = `<span class="result-amount">0.00</span>`;
+                    this.rateInfoDisplay.innerText = "Enter a valid amount";
+                    return;
+                }
+
+                const rateInUSD = amount / this.rates[from];
+                const finalResult = rateInUSD * this.rates[to];
+
+                const formatter = new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: to,
+                    maximumFractionDigits: 2
+                });
+
+                this.resultDisplay.innerHTML = `<span class="result-amount">${formatter.format(finalResult)}</span>`;
+
+                const singleUnitRate = (1 / this.rates[from]) * this.rates[to];
+                this.rateInfoDisplay.innerText = `1 ${from} = ${singleUnitRate.toFixed(4)} ${to}`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => new CurrencyConverter());
+    </script>
+
+</body>
+
+</html>

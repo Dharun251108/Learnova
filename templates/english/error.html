@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot the Error</title>
+
+    <!-- Importing a modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Modern warm dark gradient background */
+            background: linear-gradient(135deg, #2a0845, #6441A5, #8a2387);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 700px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Typography */
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            /* Gradient Text */
+            background: linear-gradient(to right, #f857a6, #ff5858);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #ff9a9e;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        /* Lists */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            color: #f1f5f9;
+            line-height: 1.5;
+            background: rgba(0,0,0,0.15);
+            padding: 10px 10px 10px 30px;
+            border-radius: 8px;
+        }
+
+        /* Arrow for the Rules list */
+        ul.rules-list li::before {
+            content: '→';
+            position: absolute;
+            left: 10px;
+            color: #f857a6;
+            font-weight: bold;
+        }
+
+        /* Highlight Boxes */
+        .box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border-left: 4px solid #f857a6;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        .box br {
+            margin-bottom: 5px;
+        }
+
+        /* Modern Button */
+        a.back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #f857a6 0%, #ff5858 100%);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(248, 87, 166, 0.4);
+        }
+
+        a.back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(248, 87, 166, 0.6);
+        }
+
+        /* Simple entrance animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<a href="javascript:history.back()" style="position: absolute; top: 20px; right: 20px; text-decoration: none; color: inherit; font-weight: bold; font-size: 15px; opacity: 0.75; transition: opacity 0.2s; z-index: 1000;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.75'">&#8592; Back</a>
+
+
+<div class="container">
+
+    <h2>Spot the Error</h2>
+
+    <h3>Definition:</h3>
+    <p>Find the mistake in the sentence.</p>
+
+    <div class="box">
+        ✔ You must identify and correct grammar mistakes.
+    </div>
+
+    <h3>Rules:</h3>
+    <ul class="rules-list">
+        <li>Check subject-verb agreement</li>
+        <li>Check tense (past, present, future)</li>
+        <li>Check articles (a, an, the)</li>
+        <li>Check plural forms</li>
+    </ul>
+
+    <div class="box">
+        <strong>Tip:</strong><br>
+        Always read the sentence slowly and check each word carefully.
+    </div>
+
+    <h3>Examples:</h3>
+    <ul>
+        <li>He go to school ❌ &nbsp;&nbsp;<strong>→</strong>&nbsp;&nbsp; He goes to school ✅</li>
+        <li>She eat rice ❌ &nbsp;&nbsp;<strong>→</strong>&nbsp;&nbsp; She eats rice ✅</li>
+    </ul>
+
+    <h3>More Examples:</h3>
+    <ul>
+        <li>They is playing ❌ &nbsp;&nbsp;<strong>→</strong>&nbsp;&nbsp; They are playing ✅</li>
+        <li>I has a pen ❌ &nbsp;&nbsp;<strong>→</strong>&nbsp;&nbsp; I have a pen ✅</li>
+        <li>She do her work ❌ &nbsp;&nbsp;<strong>→</strong>&nbsp;&nbsp; She does her work ✅</li>
+    </ul>
+    <h2>If You Still Have Any Doubt</h2>
+    <div style="text-align:center; margin: 24px 0 8px;">
+      <a href="https://en.wikipedia.org/wiki/Error_(linguistics)" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex; align-items:center; gap:10px;
+                padding: 13px 28px;
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white; text-decoration: none;
+                border-radius: 50px; font-weight: 700; font-size: 15px;
+                box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+                transition: transform 0.2s, box-shadow 0.2s;"
+         onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(99,102,241,0.5)'"
+         onmouseout="this.style.transform='';this.style.boxShadow='0 6px 20px rgba(99,102,241,0.4)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+        Read More on Wikipedia
+      </a>
+    </div>
+    
+
+    
+
+</div>
+
+</body>
+</html>
